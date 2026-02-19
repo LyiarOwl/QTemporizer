@@ -4,8 +4,8 @@ import QtQuick.Layouts
 import QtMultimedia
 
 Window {
-    property int totalSeconds: 300 // 5 mins
-    property int initialSeconds: 300
+    property int totalSeconds: 3600 // 1 hour
+    property int initialSeconds: 3600
     property bool alreadyStarted: false
 
     function formatTime(totalSeconds) {
@@ -19,9 +19,14 @@ Window {
 
     width: 320
     height: 320
+    minimumWidth: 320
+    minimumHeight: 320
+    maximumWidth: 320
+    maximumHeight: 320
     visible: true
     title: qsTr("QTemporizer")
     color: "#242424"
+
 
     SoundEffect {
         id: beepSound
@@ -118,7 +123,7 @@ Window {
                     spacing: 4
 
                     Text {
-                        text: "Hh"
+                        text: "Hours"
                         color: "#878787"
                     }
 
@@ -126,6 +131,10 @@ Window {
                         id: hoursInput
                         Layout.fillWidth: true
                         inputMethodHints: Qt.ImhDigitsOnly
+                        validator: IntValidator {
+                            bottom: 0
+                            top: 24
+                        }
                     }
                 }
                 Text {
@@ -138,7 +147,7 @@ Window {
                     spacing: 4
 
                     Text {
-                        text: "Mm"
+                        text: "Minutes"
                         color: "#878787"
                     }
 
@@ -146,6 +155,10 @@ Window {
                         id: minutesInput
                         Layout.fillWidth: true
                         inputMethodHints: Qt.ImhDigitsOnly
+                        validator: IntValidator {
+                            bottom: 0
+                            top: 60
+                        }
                     }
                 }
                 Text {
@@ -158,7 +171,7 @@ Window {
                     spacing: 4
 
                     Text {
-                        text: "Ss"
+                        text: "Seconds"
                         color: "#878787"
                     }
 
@@ -166,9 +179,12 @@ Window {
                         id: secondsInput
                         Layout.fillWidth: true
                         inputMethodHints: Qt.ImhDigitsOnly
+                        validator: IntValidator {
+                            bottom: 0
+                            top: 60
+                        }
                     }
                 }
-
             }
         }
         onOpened: {
@@ -176,9 +192,9 @@ Window {
             let m = Math.floor((totalSeconds % 3600) / 60);
             let s = totalSeconds % 60;
 
-            hoursInput.text = String(h).padStart(2, '0');
-            minutesInput.text = String(m).padStart(2, '0');
-            secondsInput.text = String(s).padStart(2, '0');
+            hoursInput.text = String(h).padStart(1, '0');
+            minutesInput.text = String(m).padStart(1, '0');
+            secondsInput.text = String(s).padStart(1, '0');
         }
 
         onAccepted: {
