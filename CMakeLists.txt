@@ -24,6 +24,8 @@ qt_add_qml_module(appQTemporizer
     QML_FILES
         Main.qml
         RESOURCES resources.qrc
+        SOURCES Notifier.h
+        SOURCES Notifier.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -38,7 +40,10 @@ set_target_properties(appQTemporizer PROPERTIES
 )
 
 target_link_libraries(appQTemporizer
-    PRIVATE Qt6::Quick
+    PRIVATE
+        Qt6::Quick
+        Qt6::Core
+        Qt6::Qml
 )
 
 include(GNUInstallDirs)

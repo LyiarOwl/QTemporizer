@@ -2,8 +2,22 @@ import QtQuick
 import QtQuick.Controls.Fusion
 import QtQuick.Layouts
 import QtMultimedia
+import QtCore
+import NotifierApp
+
+
 
 Window {
+    width: 320
+    height: 320
+    minimumWidth: 320
+    minimumHeight: 320
+    maximumWidth: 320
+    maximumHeight: 320
+    visible: true
+    title: qsTr("QTemporizer")
+    color: "#242424"
+
     property int totalSeconds: 3600 // 1 hour
     property int initialSeconds: 3600
     property bool alreadyStarted: false
@@ -17,16 +31,13 @@ Window {
                 + String(s).padStart(2, '0');
     }
 
-    width: 320
-    height: 320
-    minimumWidth: 320
-    minimumHeight: 320
-    maximumWidth: 320
-    maximumHeight: 320
-    visible: true
-    title: qsTr("QTemporizer")
-    color: "#242424"
+    Notifier {
+        id: notifier
+    }
 
+    function showNotification() {
+        notifier.notify("QTemporizer", "Times Up!");
+    }
 
     SoundEffect {
         id: beepSound
@@ -48,7 +59,7 @@ Window {
                 stop();
                 beepSound.stop();
                 beepSound.play();
-
+                showNotification();
             }
             else {
                 stop()
